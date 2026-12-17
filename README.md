@@ -95,6 +95,97 @@ Run `./samples/01-topics.sh` first so that `s-basics` exists. The Kafka-101 brok
 | `data/events-with-headers.txt` | `h1:v1,h2:v2<TAB>key<TAB>value` | `04` |
 | `data/delete-records.json` | Topic, partition, and the offset to delete up to | `07` |
 
+## Options cheat sheet
+
+Each sample script explains its options in comments right above the command that uses them. This section collects them in one place.
+
+### Concepts
+
+| Term | Meaning |
+|---|---|
+| Topic | A named stream of messages |
+| Partition | A slice of a topic: an ordered log. Order is kept only inside one partition. In a group, each partition is read by one consumer, so partitions limit how many consumers can work at once |
+| Replica | A copy of a partition on a broker. One is the leader (serves reads and writes), the others follow it |
+| ISR | In-sync replicas: copies that are fully caught up with the leader |
+| Offset | A message's position in its partition: 0, 1, 2, … |
+| Key | Optional message id. Same key → same partition → read in order |
+| Consumer group | Consumers that share a topic's partitions and save their position together |
+| Lag | Messages written but not yet read by a group |
+
+### `topics` (sample 01)
+
+| Option | Meaning |
+|---|---|
+| `--create --topic T` | Create topic `T` |
+| `--partitions N` | Number of partitions. Can only grow later |
+| `--replication-factor N` | Copies of each partition. Must be ≤ brokers (1 here, usually 3 in production) |
+| `--config k=v` | Topic setting, e.g. `retention.ms`, `cleanup.policy`, `min.insync.replicas` |
+| `--if-not-exists` | No error if `T` already exists |
+| `--list [--exclude-internal]` | Topic names, optionally without Kafka's own topics |
+| `--describe [--topic T]` | Partitions with leader, replicas and ISR |
+| `--alter --partitions N` | Add partitions (moves keys to new partitions) |
+| `--under-replicated-partitions` | Partitions whose ISR is short of a full set of replicas |
+| `--unavailable-partitions` | Partitions with no leader |
+| `--delete --topic T` | Delete `T` |
+
+### `console-producer` (samples 02–04)
+
+| Option | Meaning |
+|---|---|
+| `--topic T` | Topic to write to. Each input line is one message |
+| `--reader-property parse.key=true` | Line contains a key, then the value |
+| `--reader-property key.separator=:` | Text between key and value (default TAB) |
+| `--reader-property parse.headers=true` | Line starts with headers `h1:v1,h2:v2<TAB>` |
+| `--reader-property null.marker=X` | Send fields equal to `X` as null (used for tombstones) |
+| `--command-property acks=all` | Wait until all in-sync replicas have the message. `1` = leader only, `0` = don't wait |
+| `--command-property linger.ms=N` | Wait up to N ms to batch messages together |
+| `--compression-codec C` | `none`, `gzip`, `snappy`, `lz4`, `zstd` |
+
+### `console-consumer` (samples 02–05)
+
+| Option | Meaning |
+|---|---|
+| `--topic T` | Topic to read |
+| `--from-beginning` | Start at the oldest message. With `--group`, only if the group has no saved position |
+| `--group G` | Join group `G` and save the position as you read |
+| `--partition N --offset O` | Read only partition N from offset O (`earliest`, `latest` or a number) |
+| `--max-messages N` | Stop after N messages |
+| `--timeout-ms N` | Stop after N ms with no messages (exits non-zero) |
+| `--formatter-property print.key=true` | Also print: `print.partition`, `print.offset`, `print.timestamp`, `print.headers` |
+| `--formatter-property key.separator=S` | Text between printed fields |
+
+### `consumer-groups` (samples 05–06)
+
+| Option | Meaning |
+|---|---|
+| `--list` | All groups |
+| `--describe --group G` | Per partition: CURRENT-OFFSET, LOG-END-OFFSET, LAG, owner |
+| `--describe --group G --members` / `--state` | Running members / group state |
+| `--reset-offsets` | Move the saved position. Group must have no running consumers |
+| scope: `--topic T`, `--topic T:0,2`, `--all-topics` | Which partitions to move |
+| target: `--to-earliest`, `--to-latest`, `--shift-by ±N`, `--to-offset N`, `--to-datetime 2026-01-01T00:00:00.000`, `--by-duration PT1H` | Where to move them |
+| mode: `--dry-run` (default) / `--execute` | Preview or apply |
+| `--delete --group G` | Remove the group |
+
+### `configs`, `get-offsets`, `delete-records` (samples 03, 07)
+
+| Option | Meaning |
+|---|---|
+| `configs --entity-type topics --entity-name T --describe` | Settings overridden on `T` (`--all` adds defaults) |
+| `configs ... --alter --add-config k=v,k2=v2` | Set settings |
+| `configs ... --alter --delete-config k` | Back to the broker default |
+| `get-offsets --topic T [--time earliest\|latest\|<ms>]` | `topic:partition:offset` per partition |
+| `delete-records --offset-json-file F` | Delete messages before the offsets in `F` |
+
+### Perf tools (sample 08)
+
+| Option | Meaning |
+|---|---|
+| `producer-perf-test --num-records N --record-size B` | Send N messages of B bytes |
+| `--throughput N` | Max messages per second (`-1` = no limit) |
+| `--command-property k=v ...` | Producer settings to compare, e.g. `acks`, `linger.ms`, `batch.size` |
+| `consumer-perf-test --num-records N --timeout MS` | Read N messages, give up after MS ms of silence |
+
 ## Configuration
 
 | Setting | Default | How to change it |
