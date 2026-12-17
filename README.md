@@ -20,7 +20,7 @@ The broker is a single-node Kafka 4.4 in KRaft mode (no ZooKeeper), running in D
    docker compose up -d
    ```
 
-   This starts a container named `kafka` on `localhost:9092`. The [Kafka-101](../Kafka-101) project starts an identical broker (same container name and port), so if that one is already running, skip this step. The samples work with either.
+   This starts a container named `kafka` on `localhost:9092`. The [Kafka-101](https://github.com/manoj1madhavan/Kafka-101) project starts an identical broker (same container name and port), so if that one is already running, skip this step. The samples work with either.
 
 2. Check that the broker answers:
 
