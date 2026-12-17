@@ -12,7 +12,7 @@ cd "$(dirname "$0")/.."
 
 # Partitions can only grow, never shrink. Growing changes key -> partition mapping!
 ./kafka topics --alter --topic s-orders --partitions 6 || echo "(already 6 partitions)"
-./kafka topics --describe --topic s-orders | head -1
+./kafka topics --describe --topic s-orders | grep PartitionCount
 
 # Handy health checks (empty output = healthy)
 ./kafka topics --describe --under-replicated-partitions
