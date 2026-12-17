@@ -1,0 +1,1 @@
+{ "version": 1, "partitions": [ { "topic": "s-keyed", "partition": 2, "offset": 1 } ] }

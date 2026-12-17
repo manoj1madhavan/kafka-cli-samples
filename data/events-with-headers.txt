@@ -1,0 +1,2 @@
+source:web,trace:abc123	user1	clicked-buy
+source:mobile,trace:def456	user2	added-to-cart

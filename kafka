@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Run a Kafka CLI tool inside the Docker container from the host.
+# Usage: ./kafka <tool> [args...]   e.g. ./kafka topics --list
+# Tool name is the script name without "kafka-" prefix and ".sh" suffix.
+set -euo pipefail
+CONTAINER="${KAFKA_CONTAINER:-kafka}"
+tool="$1"; shift
+# -i keeps stdin open so files can be piped in (./kafka console-producer ... < data/x.txt)
+exec docker exec -i "$CONTAINER" "/opt/kafka/bin/kafka-${tool}.sh" --bootstrap-server localhost:9092 "$@"

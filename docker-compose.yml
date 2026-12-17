@@ -1,0 +1,7 @@
+# Single-node Kafka (KRaft: broker + controller in one process, no ZooKeeper).
+services:
+  kafka:
+    image: apache/kafka:4.4.0
+    container_name: kafka
+    ports:
+      - "9092:9092"
