@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Author: Manoj Madhavan (https://github.com/manoj1madhavan)
 # Keys decide the partition: same key -> same partition -> ordered per key.
 set -euo pipefail
 cd "$(dirname "$0")/.."

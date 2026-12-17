@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Author: Manoj Madhavan (https://github.com/manoj1madhavan)
 # Topic admin: create, list, describe, add partitions, delete.
 set -euo pipefail
 cd "$(dirname "$0")/.."

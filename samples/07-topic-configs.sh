@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Author: Manoj Madhavan (https://github.com/manoj1madhavan)
 # Per-topic config: retention, compaction, size limits; deleting old records.
 set -euo pipefail
 cd "$(dirname "$0")/.."

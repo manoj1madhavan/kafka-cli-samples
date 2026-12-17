@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Author: Manoj Madhavan (https://github.com/manoj1madhavan)
 # Produce from stdin / a file, consume with limits and metadata.
 set -euo pipefail
 cd "$(dirname "$0")/.."

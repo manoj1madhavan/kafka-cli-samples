@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Author: Manoj Madhavan (https://github.com/manoj1madhavan)
 # Rewind or skip a group's position. Group must have no active consumers.
 set -euo pipefail
 cd "$(dirname "$0")/.."

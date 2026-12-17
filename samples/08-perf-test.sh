@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Author: Manoj Madhavan (https://github.com/manoj1madhavan)
 # Built-in load tools: measure throughput and latency.
 set -euo pipefail
 cd "$(dirname "$0")/.."

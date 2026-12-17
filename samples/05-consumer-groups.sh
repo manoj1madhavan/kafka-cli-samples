@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Author: Manoj Madhavan (https://github.com/manoj1madhavan)
 # Groups track offsets. A group re-run reads only NEW messages.
 set -euo pipefail
 cd "$(dirname "$0")/.."

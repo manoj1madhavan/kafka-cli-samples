@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Author: Manoj Madhavan (https://github.com/manoj1madhavan)
 # Message headers (metadata such as trace ids) alongside key and value.
 # Input line format: header1:v1,header2:v2<TAB>key<TAB>value
 set -euo pipefail

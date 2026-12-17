@@ -1,3 +1,4 @@
+# Author: Manoj Madhavan (https://github.com/manoj1madhavan)
 # Single-node Kafka (KRaft: broker + controller in one process, no ZooKeeper).
 services:
   kafka:
